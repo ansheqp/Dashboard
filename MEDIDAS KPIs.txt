@@ -1,0 +1,36 @@
+MEDIDAS KPIs
+
+
+- % de aceptación = 1-[% de NO satisfechos]
+
+- % de NO satisfechos =IF([No satisfecho]=BLANK(),0,DIVIDE([No satisfecho],[Total encuestados]))
+
+- %Hombres =DIVIDE([Cant Hombres],[Cant Personas])*100
+
+- %Mujeres =DIVIDE([Cant Mujeres],[Cant Personas])*100
+
+- %Personas_colPostulacion_Aplica =VAR x=CALCULATE([Cant Personas],RRHH[Postulación]="Aplica") RETURN DIVIDE(x,[Cant Personas])
+
+- Cant Hombres =CALCULATE([Cant Personas],RRHH[Sexo]="Masculino")
+
+- Cant Mujeres =CALCULATE([Cant Personas],RRHH[Sexo]="Femenino")
+
+- Cant Personas =COUNT(RRHH[ID_Nombre])
+
+- CantPersonas_CursoTerminado =CALCULATE([Cant Personas] RRHH[Progreso del curso]="Terminado")
+
+- CantPersonas_CursoTerminado_o_EnProceso = CALCULATE([Cant Personas], RRHH[Progreso del curso]="Terminado" || RRHH[Progreso del curso]="En proceso")
+
+- KPI % de aceptación = 0.7
+
+- Límite = 300
+
+- MáximoRango = 1
+
+- No satisfecho = CALCULATE([Cant Personas],RRHH[Satisfacción]="No satisfecho")
+
+- Satisfacción aceptada = CALCULATE([Cant Personas],RRHH[Satisfacción]="Satisfecho" || RRHH[Satisfacción]="Parcialmente satisfecho")
+
+- Total encuestados = [No satisfecho]+[Satisfacción aceptada]
+
+- ValorEsperado = 0.6
